@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWise | Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">SpendWise.</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Transactions</a>
+                <a href="#">Budgets</a>
+                <a href="#">Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Personal Finance Manager</p>
+            </div>
+        </aside>
+
+<!-- Add Transaction Modal -->
+<div class="modal" id="transactionModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Add Transaction</h2>
+            <button type="button" id="closeModal" class="close-btn">&times;</button>
+        </div>
+
+        <form id="transactionForm">
+
+            <label>Transaction Name</label>
+            <input type="text" id="titleInput"
+                placeholder="e.g. Monthly Salary" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" id="amountInput"
+                placeholder="Enter amount" min="0.01"
+                step="0.01" required>
+
+            <label>Transaction Type</label>
+            <select id="typeInput" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <label>Category</label>
+            <select id="categoryInput" required>
+                <option value="Salary">Salary</option>
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" id="dateInput" required>
+
+            <button type="submit" class="submit-btn">
+                Save Transaction
+            </button>
+
+        </form>
+    </div>
+</div>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+                <button id="addTransactionBtn">+ Add Transaction</button>
+            </header>
+
+            <section class="summary-cards">
+
+                <div class="card">
+                    <p>Total Balance</p>
+                    <h2 id="balance">₹0.00</h2>
+                </div>
+
+                <div class="card">
+                    <p>Total Income</p>
+                    <h2 id="income">₹0.00</h2>
+                </div>
+
+                <div class="card">
+                    <p>Total Expenses</p>
+                    <h2 id="expense">₹0.00</h2>
+                </div>
+
+            </section>
+
+<!-- Analytics Section -->
+<section class="analytics-section">
+
+    <div class="analytics-heading">
+        <h2>Financial Analytics</h2>
+        <p>Understand your spending habits.</p>
+    </div>
+
+    <div class="charts-container">
+
+        <div class="chart-card">
+            <h3>Income vs Expenses</h3>
+            <canvas id="monthlyChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Expense Categories</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+<!-- Budget Management Section -->
+
+<section class="budget-section">
+
+    <div class="budget-heading">
+        <div>
+            <h2>Monthly Budgets</h2>
+            <p>Manage your spending limits.</p>
+        </div>
+    </div>
+
+    <form id="budgetForm" class="budget-form">
+
+        <div>
+            <label for="budgetCategory">Category</label>
+            <select id="budgetCategory" required>
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="budgetAmount">Monthly Limit (₹)</label>
+            <input
+                type="number"
+                id="budgetAmount"
+                min="1"
+                step="0.01"
+                placeholder="Enter budget"
+                required
+            >
+        </div>
+
+        <button type="submit">Set Budget</button>
+
+    </form>
+
+    <div id="budgetList" class="budget-list">
+        <p class="empty-message">No budgets created yet.</p>
+    </div>
+
+</section>
+
+            <section class="transactions-section">
+                <div class="section-heading">
+                    <h2>Recent Transactions</h2>
+                </div>
+
+<!-- Transaction Search and Filters -->
+
+<div class="transaction-tools">
+
+    <input
+        type="search"
+        id="searchTransaction"
+        placeholder="Search transactions..."
+    >
+
+    <select id="filterType">
+        <option value="all">All Transactions</option>
+        <option value="income">Income</option>
+        <option value="expense">Expenses</option>
+    </select>
+
+    <select id="filterCategory">
+        <option value="all">All Categories</option>
+        <option value="Salary">Salary</option>
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Travel">Travel</option>
+        <option value="Bills">Bills</option>
+        <option value="Education">Education</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <button type="button" id="exportCSV">
+        Export CSV
+    </button>
+
+</div>
+
+                <div class="transaction-list" id="transactionList">
+                    <p class="empty-message">
+                        No transactions yet. Add your first transaction!
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
